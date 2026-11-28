@@ -34,3 +34,11 @@ Thumbs.db
 # Local planning briefs (not part of the project)
 /AI CODING AGENT MASTER PROMPT.md
 /FRONTEND_UI_AUDIT.md
+
+# Design reference material (large PDFs and their archive, not used at runtime)
+/design-layout/
+/design-layout.zip
+
+# Scratch helpers for reading the design PDFs
+/tools/pdf_copy_scan.py
+/tools/pdf_text_dump.py
