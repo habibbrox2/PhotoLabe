@@ -23,6 +23,21 @@
 
     <div class="px-6 py-5">
         <p class="text-sm text-gray-700 leading-relaxed whitespace-pre-line">{{ $message->message }}</p>
+
+        @if(!empty($message->files))
+        <div class="mt-5 pt-5 border-t border-gray-100">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Attachments ({{ count($message->files) }})</h3>
+            <ul class="space-y-2">
+                @foreach($message->files as $index => $file)
+                <li class="flex items-center gap-2 text-sm">
+                    <x-icon name="document" class="w-4 h-4 text-gray-400 shrink-0" />
+                    <a href="{{ route('admin.contact-messages.files.download', [$message, $index]) }}" class="text-primary-600 hover:underline truncate">{{ $file['original_name'] ?? 'file' }}</a>
+                    <span class="text-xs text-gray-400 shrink-0">{{ number_format(($file['file_size'] ?? 0) / 1048576, 1) }} MB</span>
+                </li>
+                @endforeach
+            </ul>
+        </div>
+        @endif
     </div>
 
     <div class="px-6 py-4 border-t border-gray-100 flex flex-wrap gap-2 justify-between items-center">

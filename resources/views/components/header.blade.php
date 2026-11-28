@@ -14,14 +14,14 @@
 
             {{-- Logo --}}
             <a href="{{ route('home') }}" class="flex items-center group relative z-10" aria-label="PhotoLabe home">
-                <img src="{{ asset('storage/brand/logo.png') }}" alt="PhotoLabe"
-                     class="h-11 lg:h-12 w-auto transition-transform duration-300 group-hover:scale-105">
+                <x-brand-logo class="text-[1.65rem] lg:text-[1.8rem] transition-transform duration-300 group-hover:scale-105" />
             </a>
 
             {{-- Desktop Nav --}}
             <nav class="hidden lg:flex items-center gap-0.5" aria-label="Primary">
                 @php
                 $navItems = [
+                ['route' => 'home', 'label' => 'Home', 'hasDropdown' => false],
                 ['route' => 'services.index', 'label' => 'Services', 'hasDropdown' => true],
                 ['route' => 'portfolio.index', 'label' => 'Portfolio', 'hasDropdown' => false],
                 ['route' => 'products.index', 'label' => 'Products', 'hasDropdown' => false],
@@ -71,69 +71,53 @@
                         x-cloak>
                         <div class="bg-white rounded-2xl p-5 shadow-[0_30px_60px_-25px_rgba(28,25,23,0.35)] border border-gray-200/80 w-[min(600px,90vw)]">
                             <div class="grid grid-cols-2 gap-1.5">
-                                {{-- Main Services --}}
+                                @php
+                                    // Entries come from the database; this map only picks a row icon.
+                                    $serviceIcon = function (string $slug): string {
+                                        return match (true) {
+                                            str_contains($slug, 'clip') => 'tag',
+                                            str_contains($slug, 'background') => 'image',
+                                            str_contains($slug, 'color') => 'sparkles',
+                                            str_contains($slug, 'jewel') => 'star',
+                                            default => 'pencil',
+                                        };
+                                    };
+                                    $menuServices = $navServices ?? collect();
+                                @endphp
+                                {{-- Main Services (published services from the database) --}}
                                 <div>
                                     <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1 px-3 pt-1">Services</div>
-                                    <a href="{{ route('services.show', 'professional-photo-retouching') }}" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors group">
+                                    @foreach($menuServices->take(3) as $menuService)
+                                    <a href="{{ route('services.show', $menuService->slug) }}" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors group">
                                         <div class="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-accent-100 transition-colors">
-                                            <svg class="w-4.5 h-4.5 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                                            </svg>
+                                            <x-icon :name="$serviceIcon($menuService->slug)" class="w-4.5 h-4.5 text-accent-600" />
                                         </div>
                                         <div>
-                                            <div class="text-sm font-semibold text-gray-800">Photo Retouching</div>
-                                            <div class="text-xs text-gray-400">Professional editing</div>
+                                            <div class="text-sm font-semibold text-gray-800">{{ $menuService->title }}</div>
+                                            <div class="text-xs text-gray-400">{{ $menuService->category->name ?? 'Photo editing' }}</div>
                                         </div>
                                     </a>
-                                    <a href="{{ route('services.show', 'background-removal') }}" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors group">
-                                        <div class="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-accent-100 transition-colors">
-                                            <svg class="w-4.5 h-4.5 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <div class="text-sm font-semibold text-gray-800">Background Removal</div>
-                                            <div class="text-xs text-gray-400">Clean edges</div>
-                                        </div>
-                                    </a>
-                                    <a href="{{ route('services.show', 'color-correction') }}" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors group">
-                                        <div class="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-accent-100 transition-colors">
-                                            <svg class="w-4.5 h-4.5 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <div class="text-sm font-semibold text-gray-800">Color Correction</div>
-                                            <div class="text-xs text-gray-400">Professional grading</div>
-                                        </div>
+                                    @endforeach
+                                    <a href="{{ route('services.index') }}" class="flex items-center justify-between gap-3 p-3 rounded-xl text-sm font-semibold text-primary-600 hover:bg-gray-50 transition-colors">
+                                        View all services
+                                        <x-icon name="arrow-right" class="w-4 h-4" />
                                     </a>
                                 </div>
 
                                 {{-- More Services & CTA --}}
                                 <div>
                                     <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1 px-3 pt-1">More</div>
-                                    <a href="{{ route('services.show', 'jewelry-retouching') }}" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors group">
+                                    @foreach($menuServices->slice(3, 2) as $menuService)
+                                    <a href="{{ route('services.show', $menuService->slug) }}" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors group">
                                         <div class="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-accent-100 transition-colors">
-                                            <svg class="w-4.5 h-4.5 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                                            </svg>
+                                            <x-icon :name="$serviceIcon($menuService->slug)" class="w-4.5 h-4.5 text-accent-600" />
                                         </div>
                                         <div>
-                                            <div class="text-sm font-semibold text-gray-800">Jewelry Retouching</div>
-                                            <div class="text-xs text-gray-400">Specialized service</div>
+                                            <div class="text-sm font-semibold text-gray-800">{{ $menuService->title }}</div>
+                                            <div class="text-xs text-gray-400">{{ $menuService->category->name ?? 'Photo editing' }}</div>
                                         </div>
                                     </a>
-                                    <a href="{{ route('services.show', 'clipping-path') }}" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors group">
-                                        <div class="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-accent-100 transition-colors">
-                                            <svg class="w-4.5 h-4.5 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <div class="text-sm font-semibold text-gray-800">Clipping Path</div>
-                                            <div class="text-xs text-gray-400">Precise masking</div>
-                                        </div>
-                                    </a>
+                                    @endforeach
 
                                     {{-- CTA --}}
                                     <div class="mt-2 p-4 rounded-xl bg-surface-100 border border-gray-200/70">
@@ -285,9 +269,9 @@
 
                 <div class="mt-3 flex items-center gap-3">
                     <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Popular:</span>
-                    <a href="{{ route('services.show', 'professional-photo-retouching') }}" class="px-3 py-1.5 bg-gray-100 rounded-lg text-xs text-gray-600 hover:bg-accent-100 hover:text-primary-900 transition-colors">Photo Retouching</a>
-                    <a href="{{ route('services.show', 'background-removal') }}" class="px-3 py-1.5 bg-gray-100 rounded-lg text-xs text-gray-600 hover:bg-accent-100 hover:text-primary-900 transition-colors">Background Removal</a>
-                    <a href="{{ route('services.show', 'color-correction') }}" class="px-3 py-1.5 bg-gray-100 rounded-lg text-xs text-gray-600 hover:bg-accent-100 hover:text-primary-900 transition-colors">Color Correction</a>
+                    @foreach(($navServices ?? collect())->take(3) as $popularService)
+                    <a href="{{ route('services.show', $popularService->slug) }}" class="px-3 py-1.5 bg-gray-100 rounded-lg text-xs text-gray-600 hover:bg-accent-100 hover:text-primary-900 transition-colors">{{ $popularService->title }}</a>
+                    @endforeach
                 </div>
             </div>
         </div>

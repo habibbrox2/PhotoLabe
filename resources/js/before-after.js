@@ -14,7 +14,6 @@ import Alpine from 'alpinejs';
 Alpine.data('beforeAfterSlider', () => ({
     pos: 50,
     isDragging: false,
-    hasMoved: false,
     containerWidth: 0,
     introPlayed: false,
 
@@ -83,7 +82,6 @@ Alpine.data('beforeAfterSlider', () => ({
 
     startDrag(e) {
         this.isDragging = true;
-        this.hasMoved = true;
         this.$el.setPointerCapture?.(e.pointerId);
         this.$el.focus();
         this.moveTo(e);

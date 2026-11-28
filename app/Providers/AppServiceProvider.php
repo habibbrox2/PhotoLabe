@@ -43,5 +43,11 @@ class AppServiceProvider extends ServiceProvider
 
             $view->with('cartCount', $cart?->items_count ?? 0);
         });
+
+        // Services for the header mega menu and the footer link list: add one in
+        // the admin and it appears in both, no template edit needed.
+        View::composer(['components.header', 'components.footer'], function (\Illuminate\View\View $view) {
+            $view->with('navServices', Service::active()->ordered()->with('category')->take(5)->get());
+        });
     }
 }

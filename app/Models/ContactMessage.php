@@ -11,6 +11,7 @@ class ContactMessage extends Model
         'email',
         'subject',
         'message',
+        'files',
         'status',
         'read_at',
         'read_by',
@@ -22,6 +23,7 @@ class ContactMessage extends Model
     {
         return [
             'read_at' => 'datetime',
+            'files' => 'array',
         ];
     }
 

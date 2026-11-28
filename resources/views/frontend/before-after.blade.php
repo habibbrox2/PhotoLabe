@@ -12,7 +12,7 @@
 <section class="py-16 lg:py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         @if($items->count())
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        <div class="grid md:grid-cols-2 gap-x-10 gap-y-14">
             @foreach($items as $item)
             <figure>
                 <x-before-after
@@ -20,7 +20,9 @@
                     after="{{ asset('storage/' . $item->after_image) }}"
                     title="{{ $item->title }}" />
                 @if($item->description)
-                <figcaption class="mt-4 text-sm text-gray-500 text-center leading-relaxed">{{ $item->description }}</figcaption>
+                <figcaption class="mt-4">
+                    <p class="text-sm text-gray-500 leading-relaxed">{{ $item->description }}</p>
+                </figcaption>
                 @endif
             </figure>
             @endforeach

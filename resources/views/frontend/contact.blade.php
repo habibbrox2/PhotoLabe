@@ -2,9 +2,11 @@
 @section('title', 'Contact Us')
 @section('content')
 @php
-    $siteEmail = \App\Models\Setting::get('site_email', 'hello@photolabe.com');
-    $sitePhone = \App\Models\Setting::get('phone', '+1 (555) 123-4567');
-    $siteAddress = \App\Models\Setting::get('address', "123 Creative Street\nDesign City, DC 10001");
+    // Single source of truth: Settings → General. Nothing is hardcoded here, and an
+    // empty value simply hides that contact row instead of showing a placeholder.
+    $siteEmail = \App\Models\Setting::get('site_email') ?: config('mail.from.address');
+    $sitePhone = \App\Models\Setting::get('phone');
+    $siteAddress = \App\Models\Setting::get('address');
 @endphp
 
 @if($page?->blocks)
@@ -48,6 +50,7 @@
                             <span class="block text-xs text-gray-500 mt-0.5">Replies within a few hours</span>
                         </span>
                     </a>
+                    @if($sitePhone)
                     <a href="tel:{{ preg_replace('/[^+0-9]/', '', $sitePhone) }}" class="group flex items-start gap-4 p-5 rounded-2xl border border-surface-200 bg-white hover:border-accent-300 hover:shadow-md hover:shadow-accent-500/5 transition-all">
                         <span class="w-11 h-11 shrink-0 rounded-xl bg-accent-500/15 flex items-center justify-center text-accent-700 group-hover:bg-accent-500 group-hover:text-gray-900 transition-colors">
                             <x-icon name="phone" class="w-5 h-5" />
@@ -58,6 +61,8 @@
                             <span class="block text-xs text-gray-500 mt-0.5">Mon–Fri, 9am–6pm ET</span>
                         </span>
                     </a>
+                    @endif
+                    @if($siteAddress)
                     <div class="flex items-start gap-4 p-5 rounded-2xl border border-surface-200 bg-white">
                         <span class="w-11 h-11 shrink-0 rounded-xl bg-accent-500/15 flex items-center justify-center text-accent-700">
                             <x-icon name="map-pin" class="w-5 h-5" />
@@ -67,6 +72,7 @@
                             <span class="block text-sm text-gray-500 mt-1 whitespace-pre-line">{{ $siteAddress }}</span>
                         </span>
                     </div>
+                    @endif
 
                     <div class="rounded-2xl p-6 bg-gray-900 text-white">
                         <div class="flex items-center gap-4">
@@ -87,8 +93,21 @@
             <div class="lg:col-span-8">
                 <x-flash class="mb-6" />
 
-                <form action="{{ route('contact.store') }}" method="POST" class="rounded-3xl border border-surface-200 bg-white p-7 md:p-10 shadow-[0_20px_50px_-30px_rgba(28,25,23,0.2)]">
+                <form action="{{ route('contact.store') }}" method="POST" enctype="multipart/form-data" class="rounded-3xl border border-surface-200 bg-white p-7 md:p-10 shadow-[0_20px_50px_-30px_rgba(28,25,23,0.2)]">
                     @csrf
+
+                    {{-- Free trial offer --}}
+                    <div class="mb-8 flex items-start gap-4 rounded-2xl border border-accent-300/60 bg-accent-500/10 p-5 sm:p-6">
+                        <span class="w-11 h-11 shrink-0 rounded-xl bg-accent-500 text-gray-900 flex items-center justify-center">
+                            <x-icon name="star" class="w-5 h-5" />
+                        </span>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-accent-700">Free trial</p>
+                            <p class="mt-1 text-lg font-extrabold tracking-tight text-gray-900 leading-snug">Up to 3 images — completely free</p>
+                            <p class="mt-1.5 text-sm text-gray-600 leading-relaxed">Attach up to 3 images to your message and we'll edit them free of charge, so you can see the finished quality before you commit. No card, no obligation.</p>
+                        </div>
+                    </div>
+
                     <div class="grid md:grid-cols-2 gap-6">
                         <div>
                             <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">Name *</label>
@@ -110,6 +129,16 @@
                         <label for="message" class="block text-sm font-semibold text-gray-700 mb-2">Message *</label>
                         <textarea id="message" name="message" rows="6" required class="form-control-modern resize-none">{{ old('message') }}</textarea>
                         @error('message') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+                    </div>
+
+                    {{-- Free-trial / reference images (stored privately, never public) --}}
+                    <div class="mt-6">
+                        <label for="files" class="block text-sm font-semibold text-gray-700 mb-2">Attach images <span class="font-normal text-gray-400">(optional)</span></label>
+                        <input type="file" id="files" name="files[]" multiple accept=".jpg,.jpeg,.png,.webp,.tiff,.zip,.psd"
+                            class="block w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-5 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-accent-500 file:text-gray-900 hover:file:bg-accent-600 file:cursor-pointer file:transition-colors cursor-pointer">
+                        <p class="text-xs text-gray-400 mt-2">Up to 5 files · JPG, PNG, WebP, TIFF, ZIP, PSD · max 10MB each · the free trial covers up to 3 images</p>
+                        @error('files') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+                        @error('files.*') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
                     </div>
                     {{-- Time-trap: encrypted form-opened timestamp --}}
                     <input type="hidden" name="{{ \App\Support\FormTimeTrap::FIELD }}" value="{{ \App\Support\FormTimeTrap::token() }}">

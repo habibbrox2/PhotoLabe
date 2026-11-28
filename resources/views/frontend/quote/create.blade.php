@@ -104,7 +104,7 @@ $showPrice = \App\Models\Setting::flag('services_show_price', true);
                             </span>
                             <div>
                                 <div class="text-sm font-bold">Prefer to talk?</div>
-                                <p class="text-white/60 text-xs mt-0.5">Email hello@photolabe.com or use the contact page.</p>
+                                <p class="text-white/60 text-xs mt-0.5">Email {{ \App\Models\Setting::get('site_email') ?: config('mail.from.address') }} or use the contact page.</p>
                             </div>
                         </div>
                     </div>

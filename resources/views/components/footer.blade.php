@@ -32,9 +32,8 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
             {{-- Brand --}}
             <div class="lg:col-span-2">
-                <a href="{{ route('home') }}" class="inline-block mb-6">
-                    <img src="{{ asset('storage/brand/footer-logo.png') }}" alt="PhotoLabe"
-                         class="h-28 md:h-32 w-auto drop-shadow-[0_6px_30px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:scale-105">
+                <a href="{{ route('home') }}" class="inline-block mb-6" aria-label="PhotoLabe home">
+                    <x-brand-logo variant="light" class="text-4xl md:text-[2.9rem] transition-transform duration-300 hover:scale-105" />
                 </a>
                 <p class="text-gray-400 leading-relaxed mb-6 max-w-sm">Professional photo editing and creative design services. Transform your images into stunning visuals that captivate and convert.</p>
                 
@@ -60,10 +59,9 @@
                 <h3 class="text-white font-bold mb-6 text-sm uppercase tracking-wider">Services</h3>
                 <ul class="space-y-4 text-sm">
                     <li><a href="{{ route('services.index') }}" class="text-gray-400 hover:text-accent-200 transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-accent-400 rounded-full"></span>All Services</a></li>
-                    <li><a href="{{ route('services.index') }}#retouching" class="text-gray-400 hover:text-accent-200 transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-accent-400 rounded-full"></span>Photo Retouching</a></li>
-                    <li><a href="{{ route('services.index') }}#clipping-path" class="text-gray-400 hover:text-accent-200 transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-accent-400 rounded-full"></span>Clipping Path</a></li>
-                    <li><a href="{{ route('services.index') }}#color-correction" class="text-gray-400 hover:text-accent-200 transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-accent-400 rounded-full"></span>Color Correction</a></li>
-                    <li><a href="{{ route('services.index') }}#background-removal" class="text-gray-400 hover:text-accent-200 transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-accent-400 rounded-full"></span>Background Removal</a></li>
+                    @foreach(($navServices ?? collect())->take(4) as $footerService)
+                    <li><a href="{{ route('services.show', $footerService->slug) }}" class="text-gray-400 hover:text-accent-200 transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-accent-400 rounded-full"></span>{{ $footerService->title }}</a></li>
+                    @endforeach
                 </ul>
             </div>
 
@@ -103,25 +101,35 @@
                 @endif
 
                 <h3 class="text-white font-bold mb-6 mt-10 text-sm uppercase tracking-wider">Contact</h3>
+                @php
+                    // Single source of truth: Settings → General. Empty values hide the row.
+                    $footerEmail = \App\Models\Setting::get('site_email') ?: config('mail.from.address');
+                    $footerPhone = \App\Models\Setting::get('phone');
+                    $footerAddress = \App\Models\Setting::get('address');
+                @endphp
                 <ul class="space-y-4 text-sm">
                     <li class="flex items-start gap-3">
                         <div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4 text-accent-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                         </div>
-                        <span class="text-gray-400">hello@photolabe.com</span>
+                        <a href="mailto:{{ $footerEmail }}" class="text-gray-400 hover:text-accent-200 transition-colors break-all">{{ $footerEmail }}</a>
                     </li>
+                    @if($footerPhone)
                     <li class="flex items-start gap-3">
                         <div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4 text-accent-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                         </div>
-                        <span class="text-gray-400">+1 (555) 123-4567</span>
+                        <a href="tel:{{ preg_replace('/[^+0-9]/', '', $footerPhone) }}" class="text-gray-400 hover:text-accent-200 transition-colors">{{ $footerPhone }}</a>
                     </li>
+                    @endif
+                    @if($footerAddress)
                     <li class="flex items-start gap-3">
                         <div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4 text-accent-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         </div>
-                        <span class="text-gray-400">123 Creative Street<br>Design City, DC 10001</span>
+                        <span class="text-gray-400">{!! nl2br(e($footerAddress)) !!}</span>
                     </li>
+                    @endif
                 </ul>
             </div>
         </div>

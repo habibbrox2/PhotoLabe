@@ -137,73 +137,73 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 {{-- Schema.org JSON-LD --}}
-@if($schema || $breadcrumb)
-<script type="application/ld+json">
-{!! json_encode(array_filter([
-    // Main schema
-    $schema ? array_merge([
-        '@context' => 'https://schema.org',
-        '@type' => $schema['type'] ?? 'WebPage',
-        'name' => $schema['name'] ?? $pageTitle,
-        'description' => $schema['description'] ?? $pageDescription,
-        'url' => $pageUrl,
-        'image' => $schema['image'] ?? $pageImage,
-        'inLanguage' => $locale,
-        'isPartOf' => [
-            '@type' => 'WebSite',
-            'name' => $appName,
-            'url' => $appUrl,
-        ],
-    ], array_filter([
-        'headline' => $schema['headline'] ?? null,
-        'datePublished' => $schema['datePublished'] ?? $published_time,
-        'dateModified' => $schema['dateModified'] ?? $modified_time,
-        'author' => $schema['author'] ?? null,
-        'publisher' => $schema['publisher'] ?? [
-            '@type' => 'Organization',
-            'name' => $appName,
-            'url' => $appUrl,
-            'logo' => [
-                '@type' => 'ImageObject',
-                'url' => $appUrl . '/storage/demo/hero/main.jpg',
-            ],
-        ],
-        'mainEntityOfPage' => $schema['mainEntityOfPage'] ?? [
-            '@type' => 'WebPage',
-            '@id' => $pageUrl,
-        ],
-        'price' => $schema['price'] ?? null,
-        'priceCurrency' => $schema['priceCurrency'] ?? 'USD',
-        'brand' => $schema['brand'] ?? null,
-        'offers' => $schema['offers'] ?? null,
-        'aggregateRating' => $schema['aggregateRating'] ?? null,
-        'review' => $schema['review'] ?? null,
-        'breadcrumb' => $breadcrumb ? [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => collect($breadcrumb)->map(function ($item, $index) use ($appUrl) {
-                return [
-                    '@type' => 'ListItem',
-                    'position' => $index + 1,
-                    'name' => $item['name'],
-                    'item' => str_starts_with($item['url'], 'http') ? $item['url'] : $appUrl . $item['url'],
-                ];
-            })->toArray(),
-        ] : null,
-    ], fn($v) => $v !== null)) : null,
-    
-    // Breadcrumb schema (if no main schema)
-    !$schema && $breadcrumb ? [
-        '@context' => 'https://schema.org',
-        '@type' => 'BreadcrumbList',
-        'itemListElement' => collect($breadcrumb)->map(function ($item, $index) use ($appUrl) {
+{{-- Built in PHP, never inside a Blade echo: a literal @context there would be
+     compiled as Blade's context directive and emitted as raw <?php ... ?>. --}}
+@php
+    $breadcrumbList = $breadcrumb
+        ? collect($breadcrumb)->map(function ($item, $index) use ($appUrl) {
             return [
                 '@type' => 'ListItem',
                 'position' => $index + 1,
                 'name' => $item['name'],
                 'item' => str_starts_with($item['url'], 'http') ? $item['url'] : $appUrl . $item['url'],
             ];
-        })->toArray(),
-    ] : null,
-])) !!}
-</script>
+        })->all()
+        : null;
+
+    $schemaGraph = null;
+
+    if ($schema) {
+        $schemaGraph = array_merge([
+            '@context' => 'https://schema.org',
+            '@type' => $schema['type'] ?? 'WebPage',
+            'name' => $schema['name'] ?? $pageTitle,
+            'description' => $schema['description'] ?? $pageDescription,
+            'url' => $pageUrl,
+            'image' => $schema['image'] ?? $pageImage,
+            'inLanguage' => $locale,
+            'isPartOf' => [
+                '@type' => 'WebSite',
+                'name' => $appName,
+                'url' => $appUrl,
+            ],
+        ], array_filter([
+            'headline' => $schema['headline'] ?? null,
+            'datePublished' => $schema['datePublished'] ?? $published_time,
+            'dateModified' => $schema['dateModified'] ?? $modified_time,
+            'author' => $schema['author'] ?? null,
+            'publisher' => $schema['publisher'] ?? [
+                '@type' => 'Organization',
+                'name' => $appName,
+                'url' => $appUrl,
+                'logo' => [
+                    '@type' => 'ImageObject',
+                    'url' => $appUrl . '/storage/demo/hero/main.jpg',
+                ],
+            ],
+            'mainEntityOfPage' => $schema['mainEntityOfPage'] ?? [
+                '@type' => 'WebPage',
+                '@id' => $pageUrl,
+            ],
+            'price' => $schema['price'] ?? null,
+            'priceCurrency' => $schema['priceCurrency'] ?? 'USD',
+            'brand' => $schema['brand'] ?? null,
+            'offers' => $schema['offers'] ?? null,
+            'aggregateRating' => $schema['aggregateRating'] ?? null,
+            'review' => $schema['review'] ?? null,
+            'breadcrumb' => $breadcrumbList
+                ? ['@type' => 'BreadcrumbList', 'itemListElement' => $breadcrumbList]
+                : null,
+        ], fn ($value) => $value !== null));
+    } elseif ($breadcrumbList) {
+        $schemaGraph = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => $breadcrumbList,
+        ];
+    }
+@endphp
+
+@if($schemaGraph)
+<script type="application/ld+json">{!! json_encode($schemaGraph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endif

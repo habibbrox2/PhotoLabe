@@ -9,4 +9,7 @@
     <x-page-hero :eyebrow="$page->eyebrow" :title="$page->title" :subtitle="$page->subtitle" :breadcrumbs="[['label' => 'Home', 'url' => route('home')], ['label' => $page->title]]" />
     <section class="py-20 bg-white"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-lg max-w-none">{!! render_shortcodes($page->content) !!}</div></section>
 @endif
+@if(($page->system_key ?? null) === \App\Models\Page::SYSTEM_ABOUT)
+    <x-what-makes-us-best />
+@endif
 @endsection

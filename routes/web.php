@@ -245,6 +245,7 @@ Route::prefix('admin')
         Route::get('contact-messages/{contactMessage}', [AdminContactMessageController::class, 'show'])->name('contact-messages.show');
         Route::post('contact-messages/{contactMessage}/archive', [AdminContactMessageController::class, 'archive'])->name('contact-messages.archive');
         Route::post('contact-messages/{contactMessage}/reply', [AdminContactMessageController::class, 'reply'])->name('contact-messages.reply');
+        Route::get('contact-messages/{contactMessage}/files/{index}/download', [AdminContactMessageController::class, 'downloadFile'])->name('contact-messages.files.download');
 
         // Newsletter
         Route::get('newsletter-subscribers', [\App\Http\Controllers\Admin\NewsletterSubscriberController::class, 'index'])->name('newsletter-subscribers.index');

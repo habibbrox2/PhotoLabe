@@ -36,6 +36,23 @@ class ContactMessageNotification extends Notification implements ShouldQueue
     {
         $message = $this->contactMessage;
 
+        $attachments = $message->files ?? [];
+
+        $details = [
+            'Name' => $message->name,
+            'Email' => $message->email,
+            'Subject' => $message->subject,
+            'Submitted' => $message->created_at->format('M d, Y H:i'),
+            'Message' => $message->message,
+            'Attachments' => $attachments ? \Illuminate\Support\Str::plural('file', count($attachments)) : 'None',
+        ];
+
+        // Name every attached file so staff can judge the job without opening the admin panel.
+        foreach ($attachments as $index => $file) {
+            $details['Attachment ' . ($index + 1)] = ($file['original_name'] ?? 'File')
+                . (isset($file['file_size']) ? ' (' . number_format($file['file_size'] / 1048576, 1) . ' MB)' : '');
+        }
+
         return (new MailMessage)
             ->subject("New Contact Message: {$message->subject} — " . config('app.name', 'PhotoLabe'))
             ->replyTo($message->email, $message->name)
@@ -46,13 +63,7 @@ class ContactMessageNotification extends Notification implements ShouldQueue
                 'lines' => [
                     'A new message was submitted through the contact form on ' . config('app.name', 'PhotoLabe') . '.',
                 ],
-                'details' => [
-                    'Name' => $message->name,
-                    'Email' => $message->email,
-                    'Subject' => $message->subject,
-                    'Submitted' => $message->created_at->format('M d, Y H:i'),
-                    'Message' => $message->message,
-                ],
+                'details' => $details,
                 'actionText' => 'Open in Admin',
                 'actionUrl' => route('admin.contact-messages.show', $message),
             ]);

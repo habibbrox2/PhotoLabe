@@ -140,7 +140,18 @@
         @yield('content')
         <div class="actions">
             <a href="@yield('primary_url')" class="btn btn-primary">@yield('primary_label', 'Back to Home')</a>
-            <a href="mailto:hello@photolabe.com" class="btn btn-ghost">Contact Support</a>
+            @php
+                // Error pages must render even when the database is down.
+                try {
+                    $supportEmail = \App\Models\Setting::get('site_email');
+                } catch (\Throwable $e) {
+                    $supportEmail = null;
+                }
+                $supportEmail = $supportEmail ?: config('mail.from.address');
+            @endphp
+            @if($supportEmail)
+            <a href="mailto:{{ $supportEmail }}" class="btn btn-ghost">Contact Support</a>
+            @endif
         </div>
         <p class="hint">Looking for something? <a href="{{ url('/') }}">Browse our services</a> instead.</p>
         <p class="credit">DEV BY HR HABIB</p>

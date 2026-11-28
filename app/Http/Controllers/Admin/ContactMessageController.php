@@ -7,6 +7,7 @@ use App\Mail\ContactMessageReply;
 use App\Models\ContactMessage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 
 class ContactMessageController extends Controller
 {
@@ -72,5 +73,17 @@ class ContactMessageController extends Controller
         return redirect()
             ->route('admin.contact-messages.show', $contactMessage)
             ->with('success', 'Reply sent to ' . $contactMessage->email . '.');
+    }
+
+    /**
+     * Stream an image the sender attached to the contact form (free-trial files).
+     */
+    public function downloadFile(ContactMessage $contactMessage, int $index)
+    {
+        $file = ($contactMessage->files ?? [])[$index] ?? null;
+
+        abort_unless($file && Storage::disk('local')->exists($file['file_path']), 404, 'File not found.');
+
+        return Storage::disk('local')->download($file['file_path'], $file['original_name']);
     }
 }

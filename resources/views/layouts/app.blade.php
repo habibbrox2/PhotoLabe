@@ -55,36 +55,37 @@
     <link rel="canonical" href="{{ url()->current() }}">
 
     {{-- Default Organization Schema --}}
-    <script type="application/ld+json">
-        {
-            "@@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "{{ config('app.name') }}",
-            "url": "{{ config('app.url') }}",
-            "logo": "{{ asset('storage/demo/hero/main.jpg') }}",
-            "description": "Professional photo editing and creative design services.",
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "123 Creative Street",
-                "addressLocality": "Design City",
-                "addressRegion": "DC",
-                "postalCode": "10001",
-                "addressCountry": "US"
-            },
-            "contactPoint": {
-                "@type": "ContactPoint",
-                "telephone": "+1-555-123-4567",
-                "contactType": "customer service",
-                "availableLanguage": "English"
-            },
-            "sameAs": [
-                "https://twitter.com/photolabe",
-                "https://instagram.com/photolabe",
-                "https://linkedin.com/company/photolabe",
-                "https://facebook.com/photolabe"
-            ]
-        }
-    </script>
+    @php
+        // Contact details come from Settings → General, so the structured data can
+        // never drift from what the footer and contact page show.
+        $orgPhone = \App\Models\Setting::get('phone');
+        $orgAddress = \App\Models\Setting::get('address');
+        $orgEmail = \App\Models\Setting::get('site_email') ?: config('mail.from.address');
+
+        $orgSchema = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'Organization',
+            'name' => config('app.name'),
+            'url' => config('app.url'),
+            'logo' => asset('storage/demo/hero/main.jpg'),
+            'description' => 'Professional photo editing and creative design services.',
+            'email' => $orgEmail,
+            'address' => $orgAddress ? ['@type' => 'PostalAddress', 'streetAddress' => $orgAddress] : null,
+            'contactPoint' => $orgPhone ? [
+                '@type' => 'ContactPoint',
+                'telephone' => $orgPhone,
+                'contactType' => 'customer service',
+                'availableLanguage' => 'English',
+            ] : null,
+            'sameAs' => [
+                'https://twitter.com/photolabe',
+                'https://instagram.com/photolabe',
+                'https://linkedin.com/company/photolabe',
+                'https://facebook.com/photolabe',
+            ],
+        ]);
+    @endphp
+    <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     @endif
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])

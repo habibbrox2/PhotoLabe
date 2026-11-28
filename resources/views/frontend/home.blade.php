@@ -113,7 +113,7 @@ $showProductPrice = \App\Models\Setting::flag('products_show_price', true);
     </div>
 
     {{-- Copy overlay --}}
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-40 lg:pt-40 lg:pb-56">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-32 lg:pt-40 lg:pb-44">
         <div class="max-w-2xl">
             <div class="inline-flex items-center gap-2.5 bg-white/10 border border-white/15 backdrop-blur pl-1.5 pr-4 py-1.5 rounded-full">
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-900 bg-accent-500 rounded-full px-2.5 py-1">
@@ -140,23 +140,6 @@ $showProductPrice = \App\Models\Setting::flag('products_show_price', true);
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/></svg>
                     View Our Work
                 </a>
-            </div>
-
-            <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <div>
-                    <div class="text-2xl font-extrabold text-white leading-none">24h</div>
-                    <div class="mt-1 text-sm text-white/60">avg. turnaround</div>
-                </div>
-                <div class="w-px h-10 bg-white/20 hidden sm:block" aria-hidden="true"></div>
-                <div>
-                    <div class="text-2xl font-extrabold text-white leading-none">10k+</div>
-                    <div class="mt-1 text-sm text-white/60">projects delivered</div>
-                </div>
-                <div class="w-px h-10 bg-white/20 hidden sm:block" aria-hidden="true"></div>
-                <div>
-                    <div class="text-2xl font-extrabold text-white leading-none">100%</div>
-                    <div class="mt-1 text-sm text-white/60">revision guarantee</div>
-                </div>
             </div>
         </div>
     </div>
@@ -207,10 +190,37 @@ $showProductPrice = \App\Models\Setting::flag('products_show_price', true);
     @endif
 </section>
 
+{{-- ============ TRUST BAR (12+ Years / Creative Designers / 24-7 Support / Honesty & Integrity) ============ --}}
+@php
+    $trustPoints = [
+        ['icon' => 'calendar', 'value' => '12+', 'label' => 'Years of Experience'],
+        ['icon' => 'sparkles', 'value' => 'Creative', 'label' => 'Designers'],
+        ['icon' => 'chat', 'value' => '24/7', 'label' => 'Support'],
+        ['icon' => 'shield', 'value' => 'Honesty', 'label' => '& Integrity'],
+    ];
+@endphp
+<section class="border-b border-surface-200/70 bg-surface-50/70" aria-label="Why brands trust us">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ul class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 py-7 lg:py-9">
+            @foreach($trustPoints as $point)
+            <li class="flex items-center gap-3.5 py-2.5">
+                <span class="w-11 h-11 shrink-0 rounded-xl bg-accent-500/15 text-accent-700 flex items-center justify-center">
+                    <x-icon :name="$point['icon']" class="w-5 h-5" />
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-lg font-extrabold tracking-tight text-gray-900 leading-none">{{ $point['value'] }}</span>
+                    <span class="block mt-1 text-sm text-gray-500">{{ $point['label'] }}</span>
+                </span>
+            </li>
+            @endforeach
+        </ul>
+    </div>
+</section>
+
 {{-- ============ TRUST STRIP (real proof points) ============ --}}
 @if($featuredPortfolio->count() || $testimonials->count())
 <section class="border-b border-surface-200/70 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div class="flex flex-col md:flex-row md:items-center gap-8 md:justify-between">
             <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 shrink-0">Trusted by teams at</p>
             @php
