@@ -47,6 +47,11 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $e)
     {
+        // Never leak exception details, stack traces or request data to end users.
+        if (! config('app.debug')) {
+            return parent::render($request, $e);
+        }
+
         if ($this->isParseError($e) || $this->isServerError($e)) {
             return $this->renderErrorPage($request, $e);
         }

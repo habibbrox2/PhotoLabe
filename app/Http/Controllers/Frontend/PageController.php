@@ -32,7 +32,13 @@ class PageController extends Controller
 
         abort_unless($page->status === 'published', 404);
 
-        return view('frontend.cms-page', compact('page'));
+        // Structured blocks are an editor's custom layout; without them the
+        // hand-built About design renders the page copy in its branded sections.
+        if (! empty($page->blocks)) {
+            return view('frontend.cms-page', compact('page'));
+        }
+
+        return view('frontend.about', compact('page'));
     }
 
     public function system(string $key, string $fallback)

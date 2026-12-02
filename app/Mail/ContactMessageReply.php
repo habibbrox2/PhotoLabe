@@ -32,10 +32,13 @@ class ContactMessageReply extends Mailable implements ShouldQueue
 
     public function content(): Content
     {
-        return new Content('emails.contact-reply', [
-            'contactMessage' => $this->contactMessage,
-            'staff' => $this->staff,
-            'replyBody' => $this->replyBody,
-        ]);
+        return new Content(
+            view: 'emails.contact-reply',
+            with: [
+                'contactMessage' => $this->contactMessage,
+                'staff' => $this->staff,
+                'replyBody' => $this->replyBody,
+            ],
+        );
     }
 }

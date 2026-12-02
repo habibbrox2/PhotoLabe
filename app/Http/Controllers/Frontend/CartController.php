@@ -38,7 +38,7 @@ class CartController extends Controller
             $cart->items()->create([
                 'product_id' => $product->id,
                 'quantity' => $request->quantity,
-                'price' => $product->sale_price ?? $product->price,
+                'price' => $product->effective_price,
             ]);
         }
 

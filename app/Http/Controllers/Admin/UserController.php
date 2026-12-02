@@ -52,6 +52,16 @@ class UserController extends Controller
             'password' => 'nullable|confirmed|min:8',
         ]);
 
+        $current = auth()->user();
+
+        if (! $current->isSuperAdmin() && ($user->role === 'super_admin' || $validated['role'] === 'super_admin')) {
+            return back()->with('error', 'Only a super admin can manage super admin accounts.');
+        }
+
+        if ($user->id === $current->id && $validated['role'] !== $current->role) {
+            return back()->with('error', 'You cannot change your own role.');
+        }
+
         if (!empty($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);
         } else {
@@ -67,6 +77,10 @@ class UserController extends Controller
     {
         if ($user->id === auth()->id()) {
             return back()->with('error', 'You cannot delete your own account.');
+        }
+
+        if ($user->role === 'super_admin' && ! auth()->user()->isSuperAdmin()) {
+            return back()->with('error', 'Only a super admin can delete a super admin account.');
         }
 
         $user->delete();

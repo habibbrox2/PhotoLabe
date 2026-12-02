@@ -117,11 +117,8 @@
 
         {{-- Logo --}}
         <div class="flex items-center gap-3 px-5 py-5 border-b border-gray-800">
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2">
-                <div class="w-8 h-8 bg-gradient-to-br from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
-                    <span class="text-white font-bold text-sm">P</span>
-                </div>
-                <span class="text-lg font-bold text-white">PhotoLabe</span>
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center rounded-lg bg-white px-2.5 py-1.5 shadow-sm">
+                <img src="{{ asset('brand/logo-lockup.png') }}" alt="PhotoLabe" class="h-7 w-auto">
             </a>
             <span class="text-xs bg-primary-600/20 text-primary-400 px-2 py-0.5 rounded-full font-medium">Admin</span>
         </div>

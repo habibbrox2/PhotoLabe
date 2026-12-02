@@ -11,11 +11,8 @@
         <div class="absolute inset-0 gradient-mesh opacity-40" aria-hidden="true"></div>
 
         <div class="relative">
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                <div class="w-10 h-10 bg-white/15 backdrop-blur rounded-xl flex items-center justify-center">
-                    <span class="text-white font-bold text-xl">P</span>
-                </div>
-                <span class="text-xl font-bold tracking-tight">PhotoLabe</span>
+            <a href="{{ route('home') }}" class="inline-flex items-center rounded-xl bg-white px-3 py-2 shadow-sm">
+                <img src="{{ asset('brand/logo-lockup.png') }}" alt="PhotoLabe" class="h-9 w-auto">
             </a>
         </div>
 
@@ -46,11 +43,8 @@
         <div class="w-full max-w-md">
 
             {{-- Mobile logo --}}
-            <a href="{{ route('home') }}" class="lg:hidden inline-flex items-center gap-2 mb-8">
-                <div class="w-9 h-9 bg-gray-900 rounded-lg flex items-center justify-center">
-                    <span class="text-white font-bold text-lg">P</span>
-                </div>
-                <span class="text-xl font-bold text-gray-900">PhotoLabe</span>
+            <a href="{{ route('home') }}" class="lg:hidden inline-flex items-center mb-8">
+                <img src="{{ asset('brand/logo-lockup.png') }}" alt="PhotoLabe" class="h-10 w-auto">
             </a>
 
             <div class="mb-8">

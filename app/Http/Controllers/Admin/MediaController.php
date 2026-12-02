@@ -45,7 +45,7 @@ class MediaController extends Controller
     {
         $request->validate([
             'files' => 'required|array|max:10',
-            'files.*' => 'file|max:10240|mimes:jpg,jpeg,png,webp,gif,svg,pdf,zip,psd',
+            'files.*' => 'file|max:10240|mimes:jpg,jpeg,png,webp,gif,pdf,zip,psd',
             'alt_text' => 'nullable|string|max:255',
             'title' => 'nullable|string|max:255',
         ]);

@@ -114,7 +114,11 @@
         border-color: var(--color-accent-500);
         background: white;
         box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15);
-        outline: none;
+    }
+
+    .form-control-modern:focus-visible {
+        outline: 2px solid var(--color-accent-600);
+        outline-offset: 2px;
     }
 
     /* Modern date picker — strip browser chrome, match form-control-modern */
@@ -239,7 +243,7 @@ body {
 }
 
 :focus-visible {
-    outline: 3px solid var(--color-accent-500);
+    outline: 3px solid var(--color-accent-600);
     outline-offset: 3px;
 }
 

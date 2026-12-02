@@ -83,7 +83,7 @@ $showProductPrice = \App\Models\Setting::flag('products_show_price', true);
         @pointerup="onUp"
         @pointercancel="onCancel"
         @visibilitychange.document="document.hidden ? stop() : start()"
-        class="relative overflow-hidden bg-gray-950 text-white select-none touch-pan-y cursor-grab active:cursor-grabbing"
+        class="relative overflow-hidden bg-gray-950 text-gray-900 select-none touch-pan-y cursor-grab active:cursor-grabbing"
         aria-roledescription="carousel"
         aria-label="Featured work">
     {{-- Slides (z-0 contains slide z-indexes so overlays stay on top) --}}
@@ -104,31 +104,29 @@ $showProductPrice = \App\Models\Setting::flag('products_show_price', true);
                  draggable="false"
                  x-bind:class="active === {{ $i }} ? 'kenburns' : ''"
                  loading="{{ $i === 0 ? 'eager' : 'lazy' }}" decoding="async" fetchpriority="{{ $i === 0 ? 'high' : 'low' }}">
-            <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/60 to-gray-950/30" aria-hidden="true"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-gray-950/85 via-gray-950/40 to-transparent" aria-hidden="true"></div>
         </div>
         @empty
-        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-950 to-black" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-gray-100" aria-hidden="true"></div>
         @endforelse
     </div>
 
     {{-- Copy overlay --}}
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-32 lg:pt-40 lg:pb-44">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-40 lg:pt-40 lg:pb-44">
         <div class="max-w-2xl">
-            <div class="inline-flex items-center gap-2.5 bg-white/10 border border-white/15 backdrop-blur pl-1.5 pr-4 py-1.5 rounded-full">
+            <div class="inline-flex items-center gap-2.5 bg-white/75 border border-gray-900/10 backdrop-blur pl-1.5 pr-4 py-1.5 rounded-full">
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-900 bg-accent-500 rounded-full px-2.5 py-1">
                     <x-icon name="star" class="w-3 h-3" /> 4.9
                 </span>
-                <span class="text-sm font-medium text-white/80">Rated excellent by 500+ studios &amp; brands</span>
+                <span class="text-sm font-medium text-gray-800">Rated excellent by real editing teams</span>
             </div>
 
-            <h1 class="mt-7 text-[2.6rem] leading-[1.06] sm:text-6xl xl:text-[4.2rem] xl:leading-[1.02] font-extrabold tracking-tight text-white drop-shadow-lg">
+            <h1 class="mt-7 text-[2.6rem] leading-[1.06] sm:text-6xl xl:text-[4.2rem] xl:leading-[1.02] font-extrabold tracking-tight text-gray-900 [text-shadow:0_1px_3px_rgba(255,255,255,0.75)]">
                 <span x-show="!headlines[active]">{!! $defaultHeadline !!}</span>
                 <span x-show="headlines[active]" x-cloak x-text="headlines[active]"></span>
             </h1>
 
-            <p class="mt-6 text-lg text-white/70 leading-relaxed max-w-xl">
-                Retouching, background removal, color grading and creative design — delivered by specialists in as little as 12 hours, with unlimited free revisions.
+            <p class="mt-6 text-lg text-gray-700 leading-relaxed max-w-xl [text-shadow:0_1px_2px_rgba(255,255,255,0.7)]">
+                Retouching, background removal, color grading and creative design — from a named specialist in as little as 12 hours. Unlimited revisions, always free.
             </p>
 
             <div class="mt-9 flex flex-col sm:flex-row gap-4">
@@ -136,7 +134,7 @@ $showProductPrice = \App\Models\Setting::flag('products_show_price', true);
                     Get a Free Quote
                     <x-icon name="arrow-right" class="w-5 h-5" />
                 </a>
-                <a href="{{ route('portfolio.index') }}" class="btn btn-lg bg-white/10 border border-white/20 text-white backdrop-blur hover:bg-white/20">
+                <a href="{{ route('portfolio.index') }}" class="btn btn-lg bg-white/80 border border-gray-900/15 text-gray-900 backdrop-blur hover:bg-white">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/></svg>
                     View Our Work
                 </a>
@@ -153,9 +151,9 @@ $showProductPrice = \App\Models\Setting::flag('products_show_price', true);
                 <div x-show="active === i" x-cloak
                      x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
                     @if($slides->where('caption_label')->isNotEmpty())
-                    <div class="text-[11px] font-semibold uppercase tracking-wider text-accent-400" x-show="slide.label" x-text="slide.label"></div>
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-accent-700" x-show="slide.label" x-text="slide.label"></div>
                     @endif
-                    <div class="text-lg font-bold text-white" x-show="slide.text" x-text="slide.text"></div>
+                    <div class="text-lg font-bold text-gray-900 [text-shadow:0_1px_2px_rgba(255,255,255,0.7)]" x-show="slide.text" x-text="slide.text"></div>
                 </div>
             </template>
         </div>
@@ -168,11 +166,11 @@ $showProductPrice = \App\Models\Setting::flag('products_show_price', true);
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <button type="button" @click="prev(); start()" aria-label="Previous slide"
-                        class="w-11 h-11 rounded-full bg-white/10 border border-white/20 backdrop-blur flex items-center justify-center text-white hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 transition-colors">
+                        class="w-11 h-11 rounded-full bg-white/70 border border-gray-900/10 backdrop-blur flex items-center justify-center text-gray-900 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 transition-colors">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
                 <button type="button" @click="next(); start()" aria-label="Next slide"
-                        class="w-11 h-11 rounded-full bg-white/10 border border-white/20 backdrop-blur flex items-center justify-center text-white hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 transition-colors">
+                        class="w-11 h-11 rounded-full bg-white/70 border border-gray-900/10 backdrop-blur flex items-center justify-center text-gray-900 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 transition-colors">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                 </button>
             </div>
@@ -181,8 +179,8 @@ $showProductPrice = \App\Models\Setting::flag('products_show_price', true);
                 <button type="button" role="tab" @click="go({{ $i }}); start()"
                         :aria-selected="active === {{ $i }}"
                         :aria-label="'Go to slide {{ $i + 1 }}: {{ $slide->caption_text ?? $slide->caption_label ?? 'Slide' }}'"
-                        class="h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
-                        x-bind:class="active === {{ $i }} ? 'w-8 bg-accent-400' : 'w-2 bg-white/40 hover:bg-white/70'"></button>
+                        class="h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+                        x-bind:class="active === {{ $i }} ? 'w-8 bg-accent-500' : 'w-2 bg-gray-900/25 hover:bg-gray-900/50'"></button>
                 @endforeach
             </div>
         </div>
@@ -597,23 +595,4 @@ $showProductPrice = \App\Models\Setting::flag('products_show_price', true);
     </div>
 </section>
 
-{{-- ============ CLOSING CTA ============ --}}
-<section class="pb-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="relative rounded-[2rem] overflow-hidden bg-surface-900 px-8 py-16 md:px-16 text-center">
-            <div class="absolute inset-0 gradient-mesh opacity-40" aria-hidden="true"></div>
-            <div class="relative max-w-2xl mx-auto">
-                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white">Ready to see what your images can <em class="italic text-accent-400">become?</em></h2>
-                <p class="mt-4 text-white/70 text-lg">Send us a sample today — get a free, no-obligation quote from a real retoucher.</p>
-                <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="{{ route('quote.create') }}" class="btn btn-lg btn-gradient">
-                        Get Your Free Quote
-                        <x-icon name="arrow-right" class="w-5 h-5" />
-                    </a>
-                    <a href="{{ route('contact') }}" class="btn btn-lg !bg-white/5 !text-white border border-white/15 hover:!bg-white/10">Talk to Us</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
 @endsection

@@ -27,6 +27,8 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
+        $credentials['status'] = 'active';
+
         if (!auth()->attempt($credentials, $request->boolean('remember'))) {
             return back()->withErrors(['email' => 'The provided credentials do not match our records.'])->onlyInput('email');
         }

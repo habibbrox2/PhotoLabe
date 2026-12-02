@@ -376,6 +376,9 @@ class CustomerController extends Controller
             abort(403);
         }
 
+        // A customer may only download files belonging to the product they bought.
+        abort_unless($file->product_id === $purchase->product_id, 404);
+
         // Increment download count
         $purchase->increment('download_count');
 

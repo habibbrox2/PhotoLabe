@@ -132,7 +132,7 @@
 </head>
 <body>
     <div class="card">
-        <div class="brand"><span class="brand-mark" aria-hidden="true"></span>{{ config('app.name', 'PhotoLabe') }}</div>
+        <div class="brand"><img src="{{ asset('brand/logo-wordmark.png') }}" alt="PhotoLabe" style="height:28px;width:auto;"></div>
         <div class="badge">@yield('icon')</div>
         <p class="code">@yield('code')</p>
         <h1>@yield('heading')</h1>

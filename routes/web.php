@@ -238,7 +238,9 @@ Route::prefix('admin')
         Route::patch('media/{media}', [AdminMediaController::class, 'update'])->name('media.update');
         Route::get('media/{media}/preview', [AdminMediaController::class, 'preview'])->name('media.preview');
         Route::get('media/{media}/download', [AdminMediaController::class, 'download'])->name('media.download');
-        Route::resource('media', AdminMediaController::class)->only(['index', 'store', 'destroy']);
+        Route::resource('media', AdminMediaController::class)
+            ->only(['index', 'store', 'destroy'])
+            ->parameters(['media' => 'media']);
 
         // Contact Inbox
         Route::get('contact-messages', [AdminContactMessageController::class, 'index'])->name('contact-messages.index');
@@ -280,7 +282,7 @@ Route::prefix('cart')->name('cart.')->group(function () {
     Route::delete('/', [CartController::class, 'clear'])->name('clear');
 });
 
-Route::prefix('checkout')->name('checkout.')->group(function () {
+Route::prefix('checkout')->middleware(['auth', 'verified'])->name('checkout.')->group(function () {
     Route::get('/', [CheckoutController::class, 'show'])->name('show');
     Route::post('/', [CheckoutController::class, 'process'])->middleware('throttle:3,1')->name('process');
     Route::get('/success/{order}', [CheckoutController::class, 'success'])->name('success');

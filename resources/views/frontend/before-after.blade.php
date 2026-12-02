@@ -4,7 +4,7 @@
 
 <x-page-hero
     eyebrow="Proof of work"
-    title="Before &amp; after"
+    title="Before & After"
     subtitle="Drag the sliders to compare — every pair below is real client work edited in-house."
     :breadcrumbs="[['label' => 'Home', 'url' => route('home')], ['label' => 'Before & After']]"
 />

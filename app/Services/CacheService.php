@@ -40,9 +40,9 @@ class CacheService
     public static function services()
     {
         return Cache::remember('services_active', self::$defaultTTL, function () {
-            return Service::where('is_active', true)
+            return Service::active()
                 ->with('category')
-                ->orderBy('sort_order')
+                ->ordered()
                 ->get();
         });
     }
@@ -54,7 +54,7 @@ class CacheService
     {
         return Cache::remember("service_{$slug}", self::$defaultTTL, function () use ($slug) {
             return Service::where('slug', $slug)
-                ->with(['category', 'features', 'pricings'])
+                ->with(['category', 'features', 'pricing'])
                 ->firstOrFail();
         });
     }
@@ -65,10 +65,9 @@ class CacheService
     public static function portfolioProjects()
     {
         return Cache::remember('portfolio_active', self::$defaultTTL, function () {
-            return PortfolioProject::where('is_active', true)
+            return PortfolioProject::active()
                 ->with(['category', 'tags'])
-                ->orderByDesc('is_featured')
-                ->orderBy('sort_order')
+                ->ordered()
                 ->get();
         });
     }
@@ -79,9 +78,10 @@ class CacheService
     public static function featuredProducts()
     {
         return Cache::remember('featured_products', self::$defaultTTL, function () {
-            return Product::where('is_active', true)
-                ->where('is_featured', true)
+            return Product::active()
+                ->featured()
                 ->with('category')
+                ->ordered()
                 ->get();
         });
     }
@@ -92,8 +92,8 @@ class CacheService
     public static function testimonials()
     {
         return Cache::remember('testimonials_active', self::$defaultTTL, function () {
-            return Testimonial::where('is_active', true)
-                ->orderByDesc('sort_order')
+            return Testimonial::active()
+                ->ordered()
                 ->get();
         });
     }

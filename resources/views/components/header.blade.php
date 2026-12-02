@@ -14,7 +14,9 @@
 
             {{-- Logo --}}
             <a href="{{ route('home') }}" class="flex items-center group relative z-10" aria-label="PhotoLabe home">
-                <x-brand-logo class="text-[1.65rem] lg:text-[1.8rem] transition-transform duration-300 group-hover:scale-105" />
+                <img src="{{ asset('brand/logo-lockup.png') }}" alt="PhotoLabe"
+                     width="240" height="60"
+                     class="h-11 w-auto lg:h-12 transition-transform duration-300 group-hover:scale-105">
             </a>
 
             {{-- Desktop Nav --}}

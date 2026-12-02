@@ -33,7 +33,8 @@
             {{-- Brand --}}
             <div class="lg:col-span-2">
                 <a href="{{ route('home') }}" class="inline-block mb-6" aria-label="PhotoLabe home">
-                    <x-brand-logo variant="light" class="text-4xl md:text-[2.9rem] transition-transform duration-300 hover:scale-105" />
+                    <img src="{{ asset('brand/logo-stacked-blue.png') }}" alt="PhotoLabe"
+                         class="h-24 w-auto transition-transform duration-300 hover:scale-105">
                 </a>
                 <p class="text-gray-400 leading-relaxed mb-6 max-w-sm">Professional photo editing and creative design services. Transform your images into stunning visuals that captivate and convert.</p>
                 

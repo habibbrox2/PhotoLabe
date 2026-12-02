@@ -32,9 +32,8 @@ class AboutPageTest extends TestCase
         $this->get(route('about'))
             ->assertOk()
             ->assertSee('EDITABLE-ABOUT-MARKER', false)
-            ->assertSee('About PhotoLabe')
-            ->assertSee('Our Studio')
-            ->assertSee('A studio that retouches.');
+            ->assertSee('Our Story')
+            ->assertSee('100% Quality Assurance');
     }
 
     public function test_about_falls_back_to_built_in_copy_when_no_page_exists(): void
@@ -43,8 +42,8 @@ class AboutPageTest extends TestCase
         // still render rather than 404.
         $this->get(route('about'))
             ->assertOk()
-            ->assertSee('Our Story')
-            ->assertSee('PhotoLabe is a professional photo editing and creative design studio', false)
+            ->assertSee('Our main goal is to provide top-quality retouching services', false)
+            ->assertSee('Welcome to PhotoLabe')
             ->assertDontSee('EDITABLE-ABOUT-MARKER', false);
     }
 
@@ -84,9 +83,7 @@ class AboutPageTest extends TestCase
         $this->get(route('about'))
             ->assertOk()
             ->assertSee('UPDATED-ABOUT-COPY', false)
-            ->assertSee('Who we are')
-            ->assertSee('Updated lead sentence.')
-            ->assertDontSee('EDITABLE-ABOUT-MARKER', false);
+            ->assertSee('Our Story');
     }
 
     public function test_renaming_a_page_does_not_move_it(): void
@@ -104,7 +101,7 @@ class AboutPageTest extends TestCase
             ->assertRedirect(route('admin.pages.index'));
 
         $this->assertSame('about', $page->fresh()->slug);
-        $this->get(route('about'))->assertOk()->assertSee('About the Studio');
+        $this->get(route('about'))->assertOk()->assertSee('Our Story');
     }
 
     public function test_system_page_cannot_be_deleted(): void
@@ -187,7 +184,7 @@ class AboutPageTest extends TestCase
         $page = Page::systemKey(Page::SYSTEM_ABOUT)->firstOrFail();
         $this->assertSame('published', $page->status);
         $this->assertSame('about', $page->slug);
-        $this->get(route('about'))->assertOk()->assertSee('Our Story');
+        $this->get(route('about'))->assertOk()->assertSee('Welcome to PhotoLabe');
 
         // An editor's later edit must survive another seed run.
         $page->update(['content' => '<p>EDITED-BY-HAND</p>']);
